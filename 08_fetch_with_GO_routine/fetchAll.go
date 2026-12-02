@@ -16,7 +16,7 @@ func main() {
 		go fetch(url, ch)
 	}
 	for range os.Args[1:] {
-		fmt.Printf(<-ch)
+		fmt.Println(<-ch)
 	}
 	fmt.Printf("%.2fs Elapsed", time.Since(start).Seconds())
 }
@@ -34,5 +34,5 @@ func fetch(url string, ch chan<- string) {
 		return
 	}
 	secs := time.Since(start).Seconds()
-	ch <- fmt.Sprint("%.2fs  %7d  %s\n", secs, nbytes, url)
+	ch <- fmt.Sprintf("%.2fs %7d %s", secs, nbytes, url)
 }
